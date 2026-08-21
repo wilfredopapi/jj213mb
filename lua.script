@@ -1,0 +1,582 @@
+local Players = game:GetService("Players")
+
+local UIS = game:GetService("UserInputService")
+
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+local camera = workspace.CurrentCamera
+
+local aimbot = false
+
+local esp = false
+
+local infiniteJump = false
+
+local speed = 16
+
+local fovRadius = 120
+
+--------------------------------------------------
+
+-- GUI
+
+--------------------------------------------------
+
+local gui = Instance.new("ScreenGui")
+
+gui.Name = "WilfredoggGUI"
+
+gui.ResetOnSpawn = false
+
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+
+main.Size = UDim2.fromOffset(300, 390)
+
+main.Position = UDim2.new(0.5, -150, 0.5, -195)
+
+main.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+main.BorderSizePixel = 0
+
+main.Parent = gui
+
+local corner = Instance.new("UICorner")
+
+corner.CornerRadius = UDim.new(0,12)
+
+corner.Parent = main
+
+--------------------------------------------------
+
+-- TITLE
+
+--------------------------------------------------
+
+local title = Instance.new("TextLabel")
+
+title.Size = UDim2.new(1,-50,0,45)
+
+title.Position = UDim2.fromOffset(10,5)
+
+title.BackgroundTransparency = 1
+
+title.Text = "WILFREDOGG"
+
+title.TextColor3 = Color3.fromRGB(180,80,255)
+
+title.TextSize = 22
+
+title.Font = Enum.Font.GothamBold
+
+title.Parent = main
+
+--------------------------------------------------
+
+-- CLOSE BUTTON
+
+--------------------------------------------------
+
+local close = Instance.new("TextButton")
+
+close.Size = UDim2.fromOffset(35,35)
+
+close.Position = UDim2.new(1,-42,0,10)
+
+close.Text = "X"
+
+close.TextSize = 18
+
+close.TextColor3 = Color3.new(1,1,1)
+
+close.BackgroundColor3 = Color3.fromRGB(170,40,40)
+
+close.Parent = main
+
+local closeCorner = Instance.new("UICorner")
+
+closeCorner.CornerRadius = UDim.new(1,0)
+
+closeCorner.Parent = close
+
+--------------------------------------------------
+
+-- SCROLL MENU
+
+--------------------------------------------------
+
+local scroll = Instance.new("ScrollingFrame")
+
+scroll.Size = UDim2.new(1,-20,1,-60)
+
+scroll.Position = UDim2.fromOffset(10,55)
+
+scroll.BackgroundTransparency = 1
+
+scroll.BorderSizePixel = 0
+
+scroll.ScrollBarThickness = 5
+
+scroll.CanvasSize = UDim2.new(0,0,0,500)
+
+scroll.Parent = main
+
+local layout = Instance.new("UIListLayout")
+
+layout.Padding = UDim.new(0,8)
+
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+layout.Parent = scroll
+
+--------------------------------------------------
+
+-- BUTTON FUNCTION
+
+--------------------------------------------------
+
+local function createButton(text)
+
+	local button = Instance.new("TextButton")
+	button.Size = UDim2.new(1,-10,0,48)
+	button.BackgroundColor3 = Color3.fromRGB(35,35,35)
+	button.TextColor3 = Color3.new(1,1,1)
+	button.TextSize = 16
+	button.Font = Enum.Font.GothamBold
+	button.Text = text
+	button.Parent = scroll
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0,8)
+	c.Parent = button
+	return button
+
+end
+
+--------------------------------------------------
+
+-- AIMBOT
+
+--------------------------------------------------
+
+local aimButton = createButton("Aimbot: OFF")
+
+aimButton.MouseButton1Click:Connect(function()
+
+	aimbot = not aimbot
+	if aimbot then
+		aimButton.Text = "Aimbot: ON"
+	else
+		aimButton.Text = "Aimbot: OFF"
+	end
+
+end)
+
+--------------------------------------------------
+
+-- ESP
+
+--------------------------------------------------
+
+local espButton = createButton("ESP: OFF")
+
+espButton.MouseButton1Click:Connect(function()
+
+	esp = not esp
+	if esp then
+		espButton.Text = "ESP: ON"
+	else
+		espButton.Text = "ESP: OFF"
+	end
+
+end)
+
+--------------------------------------------------
+
+-- INFINITE JUMP
+
+--------------------------------------------------
+
+local jumpButton = createButton("Infinite Jump: OFF")
+
+jumpButton.MouseButton1Click:Connect(function()
+
+	infiniteJump = not infiniteJump
+	if infiniteJump then
+		jumpButton.Text = "Infinite Jump: ON"
+	else
+		jumpButton.Text = "Infinite Jump: OFF"
+	end
+
+end)
+
+UIS.JumpRequest:Connect(function()
+
+	if infiniteJump then
+		local character = player.Character
+		if character then
+			local humanoid = character:FindFirstChildOfClass("Humanoid")
+			if humanoid then
+				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end
+	end
+
+end)
+
+--------------------------------------------------
+
+-- SPEED
+
+--------------------------------------------------
+
+local speedButton = createButton("Speed: 16")
+
+speedButton.MouseButton1Click:Connect(function()
+
+	speed += 10
+	if speed > 100 then
+		speed = 16
+	end
+	speedButton.Text = "Speed: "..speed
+	local character = player.Character
+	if character then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.WalkSpeed = speed
+		end
+	end
+
+end)
+
+--------------------------------------------------
+
+-- FOV CIRCLE
+
+--------------------------------------------------
+
+local fov = Instance.new("Frame")
+
+fov.Name = "FOV"
+
+fov.Size = UDim2.fromOffset(fovRadius*2,fovRadius*2)
+
+fov.AnchorPoint = Vector2.new(0.5,0.5)
+
+fov.Position = UDim2.fromScale(0.5,0.5)
+
+fov.BackgroundTransparency = 1
+
+fov.Parent = gui
+
+local stroke = Instance.new("UIStroke")
+
+stroke.Color = Color3.fromRGB(180,70,255)
+
+stroke.Thickness = 3
+
+stroke.Parent = fov
+
+local fovCorner = Instance.new("UICorner")
+
+fovCorner.CornerRadius = UDim.new(1,0)
+
+fovCorner.Parent = fov
+
+--------------------------------------------------
+
+-- SIMPLE AIM FOR YOUR OWN GAME
+
+--------------------------------------------------
+
+local function getClosestPlayer()
+
+	local closest = nil
+	local shortest = math.huge
+	for _,target in ipairs(Players:GetPlayers()) do
+		if target ~= player then
+			local character = target.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local head = character and character:FindFirstChild("Head")
+			if humanoid and head and humanoid.Health > 0 then
+				local screenPos, visible =
+					camera:WorldToViewportPoint(head.Position)
+				if visible then
+					local center =
+						Vector2.new(camera.ViewportSize.X/2,
+							camera.ViewportSize.Y/2)
+					local distance =
+						(Vector2.new(screenPos.X,screenPos.Y)-center).Magnitude
+					if distance <= fovRadius and distance < shortest then
+						shortest = distance
+						closest = head
+					end
+				end
+			end
+		end
+	end
+	return closest
+
+end
+
+RunService.RenderStepped:Connect(function()
+
+	if aimbot then
+		local target = getClosestPlayer()
+		if target then
+			camera.CFrame = CFrame.lookAt(
+				camera.CFrame.Position,
+				target.Position
+			)
+		end
+	end
+	local character = player.Character
+	if character then
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.WalkSpeed = speed
+		end
+	end
+
+end)
+
+--------------------------------------------------
+
+-- ESP
+
+--------------------------------------------------
+
+local function addESP(target)
+
+	if target == player then
+		return
+	end
+	local function setup(character)
+		if character:FindFirstChild("WilfredoggESP") then
+			character.WilfredoggESP:Destroy()
+		end
+		local head = character:FindFirstChild("Head")
+		if not head then
+			return
+		end
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "WilfredoggESP"
+		billboard.Size = UDim2.fromOffset(180,70)
+		billboard.StudsOffset = Vector3.new(0,3,0)
+		billboard.AlwaysOnTop = true
+		billboard.Enabled = esp
+		billboard.Parent = head
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1,1)
+		label.BackgroundTransparency = 1
+		label.TextColor3 = Color3.fromRGB(180,80,255)
+		label.TextStrokeTransparency = 0
+		label.TextSize = 14
+		label.Font = Enum.Font.GothamBold
+		label.Parent = billboard
+		local function update()
+			if not character.Parent then
+				return
+			end
+			local humanoid =
+				character:FindFirstChildOfClass("Humanoid")
+			local health = humanoid and math.floor(humanoid.Health) or 0
+			local weapons = {}
+			for _,item in ipairs(target.Backpack:GetChildren()) do
+				if item:IsA("Tool") then
+					table.insert(weapons,item.Name)
+				end
+			end
+			for _,item in ipairs(character:GetChildren()) do
+				if item:IsA("Tool") then
+					table.insert(weapons,item.Name)
+				end
+			end
+			local weaponText = #weapons > 0
+				and table.concat(weapons,", ")
+				or "No weapon"
+			label.Text =
+				target.Name ..
+				"\nHP: "..health ..
+				"\nWeapon: "..weaponText
+			billboard.Enabled = esp
+		end
+		RunService.RenderStepped:Connect(update)
+	end
+	if target.Character then
+		setup(target.Character)
+	end
+	target.CharacterAdded:Connect(function(character)
+		task.wait(1)
+		setup(character)
+	end)
+
+end
+
+for _,target in ipairs(Players:GetPlayers()) do
+
+	addESP(target)
+
+end
+
+Players.PlayerAdded:Connect(addESP)
+
+--------------------------------------------------
+
+-- DRAG MENU
+
+--------------------------------------------------
+
+local dragging = false
+
+local dragStart
+
+local startPos
+
+local function updateDrag(input)
+
+	local delta = input.Position - dragStart
+	main.Position = UDim2.new(
+		startPos.X.Scale,
+		startPos.X.Offset + delta.X,
+		startPos.Y.Scale,
+		startPos.Y.Offset + delta.Y
+	)
+
+end
+
+main.InputBegan:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+	or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = main.Position
+	end
+
+end)
+
+main.InputChanged:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseMovement
+	or input.UserInputType == Enum.UserInputType.Touch then
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+
+end)
+
+UIS.InputChanged:Connect(function(input)
+
+	if dragging then
+		updateDrag(input)
+	end
+
+end)
+
+--------------------------------------------------
+
+-- FLOATING WILFREDOGG BUTTON
+
+--------------------------------------------------
+
+local bubble = Instance.new("TextButton")
+
+bubble.Size = UDim2.fromOffset(75,75)
+
+bubble.Position = UDim2.new(0,20,0.5,-35)
+
+bubble.BackgroundColor3 = Color3.fromRGB(120,40,200)
+
+bubble.TextColor3 = Color3.new(1,1,1)
+
+bubble.Text = "wilfredogg"
+
+bubble.TextSize = 12
+
+bubble.Font = Enum.Font.GothamBold
+
+bubble.Visible = false
+
+bubble.Parent = gui
+
+local bubbleCorner = Instance.new("UICorner")
+
+bubbleCorner.CornerRadius = UDim.new(1,0)
+
+bubbleCorner.Parent = bubble
+
+--------------------------------------------------
+
+-- DRAG BUBBLE
+
+--------------------------------------------------
+
+local bubbleDragging = false
+
+local bubbleStart
+
+local bubblePos
+
+bubble.InputBegan:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+	or input.UserInputType == Enum.UserInputType.Touch then
+		bubbleDragging = true
+		bubbleStart = input.Position
+		bubblePos = bubble.Position
+	end
+
+end)
+
+UIS.InputChanged:Connect(function(input)
+
+	if bubbleDragging then
+		local delta = input.Position - bubbleStart
+		bubble.Position = UDim2.new(
+			bubblePos.X.Scale,
+			bubblePos.X.Offset + delta.X,
+			bubblePos.Y.Scale,
+			bubblePos.Y.Offset + delta.Y
+		)
+	end
+
+end)
+
+bubble.InputEnded:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1
+	or input.UserInputType == Enum.UserInputType.Touch then
+		bubbleDragging = false
+	end
+
+end)
+
+--------------------------------------------------
+
+-- CLOSE / OPEN
+
+--------------------------------------------------
+
+close.MouseButton1Click:Connect(function()
+
+	main.Visible = false
+	fov.Visible = false
+	bubble.Visible = true
+
+end)
+
+bubble.MouseButton1Click:Connect(function()
+
+	if not bubbleDragging then
+		main.Visible = true
+		fov.Visible = true
+		bubble.Visible = false
+	end
+
+end)
